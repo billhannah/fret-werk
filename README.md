@@ -43,11 +43,11 @@ To get started with the project, follow these steps:
 
 ## Reporting Issues
 
-If you encounter any issues or bugs while using Fret Werk, please report them on the [GitHub Issues](https://github.com/fretwerk/fretwerk/issues) page.
+If you encounter any issues or bugs while using Fret Werk, please report them on the [GitHub Issues](https://github.com/billhannah/fret-werk/issues) page.
 
 ## Feature Requests
 
-If you have any feature requests or suggestions for improving Fret Werk, please submit them on the [GitHub Issues](https://github.com/fretwerk/fretwerk/issues) page. Keep in mind that Fret Werk is a personal project, and while I appreciate all feedback, I may not be able to implement every request.
+If you have any feature requests or suggestions for improving Fret Werk, please submit them on the [GitHub Issues](https://github.com/billhannah/fret-werk/issues) page. Keep in mind that Fret Werk is a personal project, and while I appreciate all feedback, I may not be able to implement every request.
 
 ## Contributing
 
