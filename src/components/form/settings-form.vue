@@ -7,10 +7,10 @@ import NumericalInput from './numerical-input.vue';
 import scaleLengthHelp from '../help/scale-length-help.fragment.html?raw';
 import nutWidthHelp from '../help/nut-width-help.fragment.html?raw';
 import nutThicknessHelp from '../help/nut-thickness-help.fragment.html?raw';
-import fretboardOverhangBeforeNut from '../help/fretboard-extension-before-nut-help.fragment.html?raw';
+import FingerboardExtensionBeforeNutHelpFragment from '../help/fingerboard-extension-before-nut-help.fragment.html?raw';
 import bridgeWidthHelp from '../help/bridge-width-help.fragment.html?raw';
-import nutOverhangHelp from '../help/fretboard-overhang-nut-help.fragement.html?raw';
-import heelOverhangHelp from '../help/fretboard-overhang-heel-help.fragement.html?raw';
+import FretboardOverhangNutHelpFragment from '../help/fretboard-overhang-nut-help.fragment.html?raw';
+import FretboardOverhangHeelHelpFragment from '../help/fretboard-overhang-heel-help.fragment.html?raw';
 
 const settingsContext = inject(settingsKey);
 if (!settingsContext) {
@@ -58,7 +58,7 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
     <FormField
       for="fretboard-extension-before-nut"
       label="Fretboard Extension Before Nut"
-      :help-text="fretboardOverhangBeforeNut"
+      :help-text="FingerboardExtensionBeforeNutHelpFragment"
     >
       <DistanceInput
         id="fretboard-extension-before-nut"
@@ -95,7 +95,7 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
     <FormField
       label="Fretboard Overhang at Nut"
       for="fretboard-overhang-at-nut"
-      :help-text="nutOverhangHelp"
+      :help-text="FretboardOverhangNutHelpFragment"
     >
       <DistanceInput
         id="fretboard-overhang-at-nut"
@@ -112,7 +112,7 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
     <FormField
       label="Fretboard Overhang at Heel"
       for="fretboard-overhang-at-heel"
-      :help-text="heelOverhangHelp"
+      :help-text="FretboardOverhangHeelHelpFragment"
     >
       <DistanceInput
         id="fretboard-overhang-at-heel"
