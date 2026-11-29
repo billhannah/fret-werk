@@ -1,6 +1,6 @@
 # Fret Werk
 
-Fret Werk is a web application for designing and visualizing guitar fretboards. It allows users to customize various aspects of the fretboard, including the number of frets, scale length, and tuning. The application provides an interactive interface for users to explore different chord shapes, scales, and fingerings.
+Fret Werk is a web application for designing and visualizing guitar fretboards. It allows users to customize various aspects of the fretboard, including the number of frets, scale length, and width of the fingerboard. The application provides an interactive interface for users to design the neck of a guitar, which is integral to the design of a guitar.
 
 This project was heavily inspired by [FretFind2D](https://www.ekips.org/tools/guitar/fretfind2d/). This is an updated version of that project, rewritten in Vue 3 and TypeScript, with a more modern and responsive design.
 
