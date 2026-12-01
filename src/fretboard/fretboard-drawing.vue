@@ -2,6 +2,7 @@
 import { computed, inject } from 'vue';
 import { settingsKey } from '../SettingsContext.ts';
 import { calculateFretPosition } from '../fret-position/fret-position.ts';
+import { calculateRoundedEnd } from './rounded-end.ts';
 import { calculateStringLines } from './string-lines.ts';
 
 const settingsContext = inject(settingsKey);
@@ -70,24 +71,24 @@ const edgeLines = computed(() => {
   const { atNut, atHeel } = settingsContext.settings.fretboardOverhang;
   const topString = lines[0];
   const bottomString = lines[lines.length - 1];
-  const xAtHeel = heelPosition.value.value;
-  const heelRatio = xAtHeel / settingsContext.settings.scaleLength.value;
-  const topStringYAtHeel = topString.yAtNut + (topString.yAtBridge - topString.yAtNut) * heelRatio;
-  const bottomStringYAtHeel =
-    bottomString.yAtNut + (bottomString.yAtBridge - bottomString.yAtNut) * heelRatio;
+  const xAtEnd = heelPosition.value.value + settingsContext.settings.overhangPastLastFret.value;
+  const endRatio = xAtEnd / settingsContext.settings.scaleLength.value;
+  const topStringYAtEnd = topString.yAtNut + (topString.yAtBridge - topString.yAtNut) * endRatio;
+  const bottomStringYAtEnd =
+    bottomString.yAtNut + (bottomString.yAtBridge - bottomString.yAtNut) * endRatio;
 
   return [
     {
       xAtNut: topString.xAtNut,
       yAtNut: topString.yAtNut - atNut.value,
-      xAtHeel,
-      yAtHeel: topStringYAtHeel - atHeel.value,
+      xAtEnd,
+      yAtEnd: topStringYAtEnd - atHeel.value,
     },
     {
       xAtNut: bottomString.xAtNut,
       yAtNut: bottomString.yAtNut + atNut.value,
-      xAtHeel,
-      yAtHeel: bottomStringYAtHeel + atHeel.value,
+      xAtEnd,
+      yAtEnd: bottomStringYAtEnd + atHeel.value,
     },
   ];
 });
@@ -101,7 +102,7 @@ const headEndLines = computed(() => {
   const distance = nutThickness.value + fretboardExtensionBeforeNut.value;
   return edgeLines.value.map((line) => ({
     x: -distance,
-    y: line.yAtNut + ((line.yAtNut - line.yAtHeel) / line.xAtHeel) * distance,
+    y: line.yAtNut + ((line.yAtNut - line.yAtEnd) / line.xAtEnd) * distance,
   }));
 });
 
@@ -113,7 +114,7 @@ const nutBackLines = computed(() => {
   const thickness = settingsContext.settings.nutThickness.value;
   return edgeLines.value.map((line) => ({
     x: -thickness,
-    y: line.yAtNut + ((line.yAtNut - line.yAtHeel) / line.xAtHeel) * thickness,
+    y: line.yAtNut + ((line.yAtNut - line.yAtEnd) / line.xAtEnd) * thickness,
   }));
 });
 
@@ -130,14 +131,42 @@ const nutPoints = computed(() => {
   ].join(' ');
 });
 
-const boardSideLines = computed(() =>
-  edgeLines.value.map((line, index) => ({
-    x1: headEndLines.value[index].x,
-    y1: headEndLines.value[index].y,
-    x2: line.xAtHeel,
-    y2: line.yAtHeel,
-  })),
-);
+const roundedEnd = computed(() => {
+  if (edgeLines.value.length !== 2 || headEndLines.value.length !== 2) {
+    return undefined;
+  }
+
+  const [topEdge, bottomEdge] = edgeLines.value;
+  const [topStart, bottomStart] = headEndLines.value;
+  return calculateRoundedEnd(
+    { x: topEdge.xAtEnd, y: topEdge.yAtEnd },
+    { x: bottomEdge.xAtEnd, y: bottomEdge.yAtEnd },
+    topStart,
+    bottomStart,
+    settingsContext.settings.cornerRadius.value,
+  );
+});
+
+const boardSideLines = computed(() => {
+  if (!roundedEnd.value) {
+    return [];
+  }
+
+  return [
+    {
+      x1: headEndLines.value[0].x,
+      y1: headEndLines.value[0].y,
+      x2: roundedEnd.value.topSidePoint.x,
+      y2: roundedEnd.value.topSidePoint.y,
+    },
+    {
+      x1: headEndLines.value[1].x,
+      y1: headEndLines.value[1].y,
+      x2: roundedEnd.value.bottomSidePoint.x,
+      y2: roundedEnd.value.bottomSidePoint.y,
+    },
+  ];
+});
 
 const fretLines = computed(() => {
   if (!heelPosition.value.ok) {
@@ -154,12 +183,12 @@ const fretLines = computed(() => {
       return fretPosition;
     }
 
-    const edgeRatio = fretPosition.value / heelPosition.value.value;
+    const edgeRatio = fretPosition.value / topEdge.xAtEnd;
     frets.push({
       fretNumber,
       x: fretPosition.value,
-      yAtTop: topEdge.yAtNut + (topEdge.yAtHeel - topEdge.yAtNut) * edgeRatio,
-      yAtBottom: bottomEdge.yAtNut + (bottomEdge.yAtHeel - bottomEdge.yAtNut) * edgeRatio,
+      yAtTop: topEdge.yAtNut + (topEdge.yAtEnd - topEdge.yAtNut) * edgeRatio,
+      yAtBottom: bottomEdge.yAtNut + (bottomEdge.yAtEnd - bottomEdge.yAtNut) * edgeRatio,
     });
   }
 
@@ -179,9 +208,9 @@ const fretMarkers = computed(() => {
     const markerIndex = fret.fretNumber % 12;
     if ([3, 5, 7, 9].includes(markerIndex) || markerIndex === 0) {
       const x = (previousFretPosition + fret.x) / 2;
-      const edgeRatio = x / heelPosition.value.value;
-      const yAtTop = topEdge.yAtNut + (topEdge.yAtHeel - topEdge.yAtNut) * edgeRatio;
-      const yAtBottom = bottomEdge.yAtNut + (bottomEdge.yAtHeel - bottomEdge.yAtNut) * edgeRatio;
+      const edgeRatio = x / topEdge.xAtEnd;
+      const yAtTop = topEdge.yAtNut + (topEdge.yAtEnd - topEdge.yAtNut) * edgeRatio;
+      const yAtBottom = bottomEdge.yAtNut + (bottomEdge.yAtEnd - bottomEdge.yAtNut) * edgeRatio;
       const markerYs =
         markerIndex === 0
           ? [yAtTop + (yAtBottom - yAtTop) / 3, yAtTop + (2 * (yAtBottom - yAtTop)) / 3]
@@ -211,7 +240,7 @@ const viewBox = computed(() => {
   const yValues = [
     ...stringLines.value.value.flatMap((line) => [line.yAtNut, line.yAtBridge]),
     ...stringDrawingLines.value.map((line) => line.yAtHead),
-    ...edgeLines.value.flatMap((line) => [line.yAtNut, line.yAtHeel]),
+    ...edgeLines.value.flatMap((line) => [line.yAtNut, line.yAtEnd]),
     ...headEndLines.value.map((line) => line.y),
   ];
   const minY = Math.min(...yValues);
@@ -219,7 +248,11 @@ const viewBox = computed(() => {
   const { nutThickness, fretboardExtensionBeforeNut } = settingsContext.settings;
   const distance = nutThickness.value + fretboardExtensionBeforeNut.value;
 
-  return `${-distance - margin} ${minY - margin} ${settingsContext.settings.scaleLength.value + distance + margin * 2} ${maxY - minY + margin * 2}`;
+  const rightmostX = Math.max(
+    settingsContext.settings.scaleLength.value,
+    edgeLines.value[0].xAtEnd,
+  );
+  return `${-distance - margin} ${minY - margin} ${rightmostX + distance + margin * 2} ${maxY - minY + margin * 2}`;
 });
 </script>
 
@@ -295,6 +328,7 @@ const viewBox = computed(() => {
         :x2="headEndLines[1].x"
         :y2="headEndLines[1].y"
       />
+      <path class="fretboard-end" :d="roundedEnd.path" fill="none" />
     </svg>
   </div>
 </template>
