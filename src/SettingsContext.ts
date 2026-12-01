@@ -19,6 +19,8 @@ export interface Settings {
     atNut: length;
     atHeel: length;
   };
+  overhangPastLastFret: length;
+  cornerRadius: length;
 }
 
 export type SettingsValidationErrors = Partial<

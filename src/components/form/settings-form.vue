@@ -144,6 +144,22 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
         "
       />
     </FormField>
+    <FormField label="Overhang Past Last Fret" for="overhang-past-last-fret">
+      <DistanceInput
+        id="overhang-past-last-fret"
+        :value="settingsContext.settings.overhangPastLastFret"
+        label="Overhang Past Last Fret"
+        @update:value="settingsContext.updateSettings('overhangPastLastFret', $event)"
+      />
+    </FormField>
+    <FormField label="Corner Radius" for="corner-radius">
+      <DistanceInput
+        id="corner-radius"
+        :value="settingsContext.settings.cornerRadius"
+        label="Corner Radius"
+        @update:value="settingsContext.updateSettings('cornerRadius', $event)"
+      />
+    </FormField>
   </form>
 </template>
 
