@@ -4,6 +4,7 @@ import Help from '../help/index.vue';
 const props = defineProps<{
   label: string;
   for: string;
+  validationMessage?: string;
   helpText?: string;
 }>();
 </script>
@@ -15,6 +16,7 @@ const props = defineProps<{
       <Help :id="props.for" :label="props.label" :help-text="props.helpText" />
     </div>
     <slot />
+    <div class="validation-message" v-if="props.validationMessage?.trim()">{{ props.valdationMessage}}</div>
   </div>
 </template>
 
@@ -31,5 +33,8 @@ const props = defineProps<{
 }
 .label {
   font-weight: 600;
+}
+.validation-message {
+  color: var(--tomato-jam)
 }
 </style>
