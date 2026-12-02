@@ -28,6 +28,14 @@ const cornerGeometry = (
   const secondVector = { x: secondNeighbor.x - vertex.x, y: secondNeighbor.y - vertex.y };
   const firstLength = Math.hypot(firstVector.x, firstVector.y);
   const secondLength = Math.hypot(secondVector.x, secondVector.y);
+  if (firstLength === 0 || secondLength === 0) {
+    return {
+      maxRadius: 0,
+      pointOnFirst: vertex,
+      pointOnSecond: vertex,
+    };
+  }
+
   const cosine = Math.max(
     -1,
     Math.min(
