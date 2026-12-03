@@ -112,6 +112,7 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
       label="Fretboard Overhang at Nut"
       for="fretboard-overhang-at-nut"
       :help-text="FretboardOverhangNutHelpFragment"
+      :validation-message="validationErrors['fretboardOverhang.atNut']"
     >
       <DistanceInput
         id="fretboard-overhang-at-nut"
@@ -129,6 +130,7 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
       label="Fretboard Overhang at Heel"
       for="fretboard-overhang-at-heel"
       :help-text="FretboardOverhangHeelHelpFragment"
+      :validation-message="validationErrors['fretboardOverhang.atHeel']"
     >
       <DistanceInput
         id="fretboard-overhang-at-heel"

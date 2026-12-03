@@ -21,7 +21,14 @@ export interface Settings {
   };
 }
 
-export type SettingsValidationErrors = Partial<Record<keyof Settings, string>>;
+export type SettingsValidationErrors = Partial<
+  Record<
+    | Exclude<keyof Settings, 'fretboardOverhang'>
+    | 'fretboardOverhang.atNut'
+    | 'fretboardOverhang.atHeel',
+    string
+  >
+>;
 
 export interface SettingsContext {
   settings: Settings;

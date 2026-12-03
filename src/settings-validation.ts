@@ -13,5 +13,13 @@ export const validateSettings = (settings: Settings): SettingsValidationErrors =
     errors.numberOfStrings = 'Number of strings must be at least 2.';
   }
 
+  const overhangAtNut = settings.fretboardOverhang.atNut.value !== 0;
+  const overhangAtHeel = settings.fretboardOverhang.atHeel.value !== 0;
+  if (overhangAtNut !== overhangAtHeel) {
+    const message = 'Both fretboard overhang values must be non-zero, or both must be zero.';
+    errors['fretboardOverhang.atNut'] = message;
+    errors['fretboardOverhang.atHeel'] = message;
+  }
+
   return errors;
 };
