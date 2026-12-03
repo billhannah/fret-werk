@@ -17,6 +17,8 @@ if (!settingsContext) {
   throw new Error('Settings context was not provided.');
 }
 
+const validationErrors = settingsContext.validationErrors;
+
 const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Event) => {
   if (!(event.target instanceof HTMLInputElement)) {
     return;
@@ -39,7 +41,12 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
         @update:value="settingsContext.updateSettings('scaleLength', $event)"
       />
     </FormField>
-    <FormField for="nut-width" label="Nut Width" :help-text="nutWidthHelp">
+    <FormField
+      for="nut-width"
+      label="Nut Width"
+      :help-text="nutWidthHelp"
+      :validation-message="validationErrors.nutWidth"
+    >
       <DistanceInput
         id="nut-width"
         :value="settingsContext.settings.nutWidth"
@@ -67,7 +74,12 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
         @update:value="settingsContext.updateSettings('fretboardExtensionBeforeNut', $event)"
       />
     </FormField>
-    <FormField for="bridge-width" label="Bridge width" :help-text="bridgeWidthHelp">
+    <FormField
+      for="bridge-width"
+      label="Bridge width"
+      :help-text="bridgeWidthHelp"
+      :validation-message="validationErrors.bridgeWidth"
+    >
       <DistanceInput
         id="bridge-width"
         :value="settingsContext.settings.bridgeWidth"
