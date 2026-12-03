@@ -95,7 +95,11 @@ const updateNumberSetting = (key: 'numberOfFrets' | 'numberOfStrings', event: Ev
         @input="updateNumberSetting('numberOfFrets', $event)"
       />
     </FormField>
-    <FormField label="Number of Strings" for="number-of-strings">
+    <FormField
+      label="Number of Strings"
+      for="number-of-strings"
+      :validation-message="validationErrors.numberOfStrings"
+    >
       <NumericalInput
         id="number-of-strings"
         :min="2"
