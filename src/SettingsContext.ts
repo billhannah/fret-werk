@@ -1,4 +1,4 @@
-import type { InjectionKey } from 'vue';
+import type { ComputedRef, InjectionKey } from 'vue';
 
 export const lengthUnits = ['mm', 'cm', 'inch'] as const;
 export type lengthUnit = (typeof lengthUnits)[number];
@@ -21,8 +21,11 @@ export interface Settings {
   };
 }
 
+export type SettingsValidationErrors = Partial<Record<keyof Settings, string>>;
+
 export interface SettingsContext {
   settings: Settings;
+  validationErrors: ComputedRef<SettingsValidationErrors>;
   updateSettings: <K extends keyof Settings>(key: K, value: Settings[K]) => void;
 }
 
