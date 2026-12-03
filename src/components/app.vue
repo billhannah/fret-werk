@@ -3,9 +3,10 @@ import Header from './header.vue';
 import SettingsForm from './form/settings-form.vue';
 import type { Settings, SettingsContext } from '../SettingsContext.ts';
 import { settingsKey } from '../SettingsContext.ts';
-import { provide, reactive } from 'vue';
+import { computed, provide, reactive } from 'vue';
 import FretboardDrawing from '../fretboard/fretboard-drawing.vue';
 import Section from './section/index.vue';
+import { validateSettings } from '../settings-validation.ts';
 
 const initialSettings: Settings = {
   scaleLength: {
@@ -42,6 +43,7 @@ const initialSettings: Settings = {
   },
 };
 const settings = reactive(initialSettings);
+const validationErrors = computed(() => validateSettings(settings));
 
 const updateSettings: SettingsContext['updateSettings'] = (key, value) => {
   settings[key] = value;
@@ -49,6 +51,7 @@ const updateSettings: SettingsContext['updateSettings'] = (key, value) => {
 
 const settingsContext: SettingsContext = {
   settings,
+  validationErrors,
   updateSettings,
 };
 

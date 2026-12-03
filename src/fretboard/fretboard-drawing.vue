@@ -44,6 +44,10 @@ const heelPosition = computed(() =>
 );
 
 const drawingError = computed(() => {
+  const validationError = Object.values(settingsContext.validationErrors.value)[0];
+  if (validationError) {
+    return validationError;
+  }
   if (!stringLines.value.ok) {
     return stringLines.value.error.message;
   }
@@ -221,9 +225,8 @@ const viewBox = computed(() => {
 
 <template>
   <div class="fretboard-wrapper">
-    <p v-if="drawingError" class="drawing-error">{{ drawingError }}</p>
     <svg
-      v-else-if="stringLines.ok && heelPosition.ok && fretLines.ok"
+      v-if="!drawingError && stringLines.ok && heelPosition.ok && fretLines.ok"
       xmlns="http://www.w3.org/2000/svg"
       :viewBox="viewBox"
       preserveAspectRatio="xMidYMid meet"
@@ -349,9 +352,5 @@ const viewBox = computed(() => {
   fill: ivory;
   stroke: black;
   stroke-width: 0.4;
-}
-
-.drawing-error {
-  color: var(--text);
 }
 </style>
