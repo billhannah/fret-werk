@@ -8,15 +8,17 @@ The project is licensed under the MIT License. See the [LICENSE](LICENSE) file f
 
 ## Getting Started
 
-Fret Werk is built using Vue 3 and TypeScript. It uses Vite as the build tool, and pnpm for package management. 
+Fret Werk is built using Vue 3 and TypeScript. It uses Vite as the build tool, and pnpm for package management.
 
 ### Prerequisites
+
 This application requires the following. Below are the versions of software used during development. Other versions may be sufficient, but are not guaranteed.
 
 1. [NodeJS](https://nodejs.org) v23.x.x
 2. [pnmp](https://pnpm.io/) v11.x.x
 
 ### Running the project
+
 To get started with the project, follow these steps:
 
 1. Clone the repository:
