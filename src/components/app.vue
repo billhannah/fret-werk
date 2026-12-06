@@ -41,6 +41,14 @@ const initialSettings: Settings = {
       displayUnit: 'mm',
     },
   },
+  overhangPastLastFret: {
+    value: 12,
+    displayUnit: 'mm',
+  },
+  cornerRadius: {
+    value: 6.35,
+    displayUnit: 'inch',
+  },
 };
 const settings = reactive(initialSettings);
 const validationErrors = computed(() => validateSettings(settings));
